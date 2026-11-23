@@ -30,7 +30,7 @@ strip = true
 
 [package.metadata.deb]
 name = "cosmic-applet-ai-quota"
-maintainer = "Norman Kubach <norman@kubach.net>"
+maintainer = "Norman Kubach <norman@kubware.com>"
 copyright = "2026 Norman Kubach"
 section = "utils"
 priority = "optional"
