@@ -1,0 +1,61 @@
+[package]
+name = "cosmic-applet-ai-quota"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "COSMIC panel applet showing the remaining Claude and ChatGPT/Codex plan limits"
+rust-version = "1.90"
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "unstable-locales"] }
+dirs = "6"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "process", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic"
+rev = "dfc68d1e1a1ff39ae4fd61bec570e79700a111dd"
+default-features = false
+features = ["applet", "applet-token", "dbus-config", "tokio", "wayland"]
+
+[profile.release]
+lto = "thin"
+opt-level = 3
+strip = true
+
+[package.metadata.deb]
+name = "cosmic-applet-ai-quota"
+maintainer = "Norman Kubach <norman@kubach.net>"
+copyright = "2026 Norman Kubach"
+section = "utils"
+priority = "optional"
+depends = "$auto, cosmic-panel"
+extended-description = "Panel applet for the COSMIC desktop that shows the remaining 5-hour and weekly limits of Claude and ChatGPT/Codex subscriptions."
+assets = [
+    ["target/release/cosmic-applet-ai-quota", "usr/bin/", "755"],
+    ["res/dev.aiquota.CosmicApplet.desktop", "usr/share/applications/", "644"],
+    ["res/icons/dev.aiquota.CosmicApplet-symbolic.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["README.md", "usr/share/doc/cosmic-applet-ai-quota/", "644"],
+    ["ANLEITUNG.md", "usr/share/doc/cosmic-applet-ai-quota/", "644"],
+]
+
+[package.metadata.generate-rpm]
+name = "cosmic-applet-ai-quota"
+summary = "COSMIC panel applet showing remaining Claude and ChatGPT/Codex limits"
+url = "https://github.com/nkxy1/cosmic-applet-ai-quota"
+assets = [
+    { source = "target/release/cosmic-applet-ai-quota", dest = "/usr/bin/cosmic-applet-ai-quota", mode = "755" },
+    { source = "res/dev.aiquota.CosmicApplet.desktop", dest = "/usr/share/applications/dev.aiquota.CosmicApplet.desktop", mode = "644" },
+    { source = "res/icons/dev.aiquota.CosmicApplet-symbolic.svg", dest = "/usr/share/icons/hicolor/scalable/apps/dev.aiquota.CosmicApplet-symbolic.svg", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/cosmic-applet-ai-quota/README.md", mode = "644", doc = true },
+    { source = "ANLEITUNG.md", dest = "/usr/share/doc/cosmic-applet-ai-quota/ANLEITUNG.md", mode = "644", doc = true },
+    { source = "LICENSE", dest = "/usr/share/licenses/cosmic-applet-ai-quota/LICENSE", mode = "644", doc = true },
+]
+
+[package.metadata.generate-rpm.requires]
+cosmic-panel = "*"

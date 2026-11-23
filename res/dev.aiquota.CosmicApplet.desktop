@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=AI Quota
+Name[de]=KI-Kontingent
+Comment=Remaining Claude and ChatGPT/Codex plan limits
+Comment[de]=Verbleibendes Claude- und ChatGPT/Codex-Kontingent
+Type=Application
+Exec=cosmic-applet-ai-quota
+Icon=dev.aiquota.CosmicApplet-symbolic
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;Applet;Claude;ChatGPT;Codex;Quota;Limit;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
+X-OverflowPriority=10
