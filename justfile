@@ -1,5 +1,5 @@
 name := 'cosmic-applet-ai-quota'
-appid := 'dev.aiquota.CosmicApplet'
+appid := 'KubWare.aiquota.CosmicApplet'
 
 rootdir := ''
 prefix := '/usr'
@@ -11,6 +11,8 @@ desktop-dst := rootdir / prefix / 'share' / 'applications' / appid + '.desktop'
 icon-dst := rootdir / prefix / 'share' / 'icons' / 'hicolor' / 'scalable' / 'apps' / appid + '-symbolic.svg'
 
 local-prefix := env('HOME') / '.local'
+# GPG key (ID, fingerprint or e-mail) used by `just sign`
+gpg-key := env('GPG_KEY', '')
 
 default: build-release
 
@@ -59,3 +61,20 @@ deb:
         curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal >/dev/null 2>&1; . /root/.cargo/env; \
         cargo install cargo-deb --locked -q; cp -r /src /build; rm -rf /build/target; cd /build; \
         cargo deb --output /out/'
+
+# Sign the packages in dist/: rpm signature, signed SHA256SUMS, exported public key.
+# Needs rpm-sign (sudo dnf install rpm-sign) and GPG_KEY=<key id>.
+sign:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ -z "{{gpg-key}}" ]; then echo "GPG_KEY=<Schlüssel-ID> setzen, z. B.: GPG_KEY=ABCD1234 just sign"; exit 1; fi
+    cd dist
+    rpmsign --define "_gpg_name {{gpg-key}}" --addsign *.rpm
+    sha256sum *.rpm *.deb > SHA256SUMS
+    gpg --yes --local-user "{{gpg-key}}" --armor --detach-sign SHA256SUMS
+    gpg --armor --export "{{gpg-key}}" > KubWare-signing-key.asc
+    rpm --checksig *.rpm || true
+    echo "Signiert: $(ls)"
+
+# Build both packages and sign them
+dist: rpm deb sign

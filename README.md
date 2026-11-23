@@ -56,7 +56,7 @@ Nach einem Update: `just install-local && just reload-panel`.
   `api.anthropic.com/api/oauth/usage` und `chatgpt.com/backend-api/wham/usage`.
 - Letzte Werte werden in `~/.cache/cosmic-applet-ai-quota/usage.json` zwischengespeichert
   (nur Prozente und Zeitstempel).
-- Einstellungen: `~/.config/cosmic/dev.aiquota.CosmicApplet/v1/`
+- Einstellungen: `~/.config/cosmic/KubWare.aiquota.CosmicApplet/v1/`
 - Logs: `RUST_LOG=cosmic_applet_ai_quota=debug`
 - Claude und das OpenAI-Logo sind Marken von Anthropic bzw. OpenAI und dienen hier nur
   der Kennzeichnung des jeweiligen Dienstes.

@@ -4,7 +4,7 @@ use cosmic::widget::icon;
 
 use crate::model::ProviderKind;
 
-const APP: &[u8] = include_bytes!("../res/icons/dev.aiquota.CosmicApplet-symbolic.svg");
+const APP: &[u8] = include_bytes!("../res/icons/KubWare.aiquota.CosmicApplet-symbolic.svg");
 const CLAUDE: &[u8] = include_bytes!("../res/icons/claude.svg");
 const CLAUDE_SYMBOLIC: &[u8] = include_bytes!("../res/icons/claude-symbolic.svg");
 const OPENAI_SYMBOLIC: &[u8] = include_bytes!("../res/icons/openai-symbolic.svg");

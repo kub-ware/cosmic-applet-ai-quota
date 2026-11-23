@@ -1,6 +1,6 @@
 [package]
 name = "cosmic-applet-ai-quota"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "COSMIC panel applet showing the remaining Claude and ChatGPT/Codex plan limits"
@@ -38,8 +38,8 @@ depends = "$auto, cosmic-panel"
 extended-description = "Panel applet for the COSMIC desktop that shows the remaining 5-hour and weekly limits of Claude and ChatGPT/Codex subscriptions."
 assets = [
     ["target/release/cosmic-applet-ai-quota", "usr/bin/", "755"],
-    ["res/dev.aiquota.CosmicApplet.desktop", "usr/share/applications/", "644"],
-    ["res/icons/dev.aiquota.CosmicApplet-symbolic.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["res/KubWare.aiquota.CosmicApplet.desktop", "usr/share/applications/", "644"],
+    ["res/icons/KubWare.aiquota.CosmicApplet-symbolic.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
     ["README.md", "usr/share/doc/cosmic-applet-ai-quota/", "644"],
     ["ANLEITUNG.md", "usr/share/doc/cosmic-applet-ai-quota/", "644"],
 ]
@@ -50,8 +50,8 @@ summary = "COSMIC panel applet showing remaining Claude and ChatGPT/Codex limits
 url = "https://github.com/nkxy1/cosmic-applet-ai-quota"
 assets = [
     { source = "target/release/cosmic-applet-ai-quota", dest = "/usr/bin/cosmic-applet-ai-quota", mode = "755" },
-    { source = "res/dev.aiquota.CosmicApplet.desktop", dest = "/usr/share/applications/dev.aiquota.CosmicApplet.desktop", mode = "644" },
-    { source = "res/icons/dev.aiquota.CosmicApplet-symbolic.svg", dest = "/usr/share/icons/hicolor/scalable/apps/dev.aiquota.CosmicApplet-symbolic.svg", mode = "644" },
+    { source = "res/KubWare.aiquota.CosmicApplet.desktop", dest = "/usr/share/applications/KubWare.aiquota.CosmicApplet.desktop", mode = "644" },
+    { source = "res/icons/KubWare.aiquota.CosmicApplet-symbolic.svg", dest = "/usr/share/icons/hicolor/scalable/apps/KubWare.aiquota.CosmicApplet-symbolic.svg", mode = "644" },
     { source = "README.md", dest = "/usr/share/doc/cosmic-applet-ai-quota/README.md", mode = "644", doc = true },
     { source = "ANLEITUNG.md", dest = "/usr/share/doc/cosmic-applet-ai-quota/ANLEITUNG.md", mode = "644", doc = true },
     { source = "LICENSE", dest = "/usr/share/licenses/cosmic-applet-ai-quota/LICENSE", mode = "644", doc = true },

@@ -35,6 +35,17 @@ sudo apt install ./cosmic-applet-ai-quota_<version>_amd64.deb
 ```
 Das .deb ist auf Ubuntu 24.04 gebaut und läuft auf Pop!_OS 24.04 und neuer.
 
+### Signaturen prüfen (optional)
+Zum Release gehören `KubWare-signing-key.asc` (öffentlicher Schlüssel),
+`SHA256SUMS` und `SHA256SUMS.asc`:
+```sh
+gpg --import KubWare-signing-key.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS      # Prüfsummendatei echt?
+sha256sum -c SHA256SUMS --ignore-missing    # Pakete unverändert?
+sudo rpm --import KubWare-signing-key.asc   # Fedora: danach prüft rpm/dnf die Paketsignatur
+rpm --checksig cosmic-applet-ai-quota-*.rpm
+```
+
 ### Aus dem Quellcode (ohne root)
 ```sh
 just install-local
@@ -104,7 +115,7 @@ Akzentfarbe an. Beim Darüberfahren zeigt ein Tooltip alle Werte als Text.
 | **Benachrichtigen** | Desktop-Benachrichtigung, wenn ein Limit kritisch wird (einmal pro Reset-Zeitraum) |
 
 Änderungen gelten sofort. Gespeichert wird in
-`~/.config/cosmic/dev.aiquota.CosmicApplet/v1/`.
+`~/.config/cosmic/KubWare.aiquota.CosmicApplet/v1/`.
 
 ---
 
@@ -145,4 +156,4 @@ sudo apt remove cosmic-applet-ai-quota      # Pop!_OS / Ubuntu
 just uninstall-local                        # lokale Installation
 ```
 Vorher das Applet in den Panel-Einstellungen entfernen. Optional aufräumen:
-`~/.config/cosmic/dev.aiquota.CosmicApplet` und `~/.cache/cosmic-applet-ai-quota`.
+`~/.config/cosmic/KubWare.aiquota.CosmicApplet` und `~/.cache/cosmic-applet-ai-quota`.

@@ -115,7 +115,7 @@ pub struct Config {
     pub notify_on_critical: bool,        // Desktop-Benachrichtigung
 }
 ```
-APP_ID (Platzhalter, vor Release festlegen): `dev.aiquota.CosmicApplet`
+APP_ID (Platzhalter, vor Release festlegen): `KubWare.aiquota.CosmicApplet`
 
 ---
 
@@ -160,7 +160,7 @@ APP_ID (Platzhalter, vor Release festlegen): `dev.aiquota.CosmicApplet`
 
 ## 6. Integration in COSMIC
 
-`res/dev.aiquota.CosmicApplet.desktop`:
+`res/KubWare.aiquota.CosmicApplet.desktop`:
 ```ini
 [Desktop Entry]
 Name=AI Quota
@@ -169,7 +169,7 @@ Comment=Remaining Claude / ChatGPT plan limits
 Comment[de]=Verbleibendes Claude-/ChatGPT-Kontingent
 Type=Application
 Exec=cosmic-applet-ai-quota
-Icon=dev.aiquota.CosmicApplet-symbolic
+Icon=KubWare.aiquota.CosmicApplet-symbolic
 Terminal=false
 Categories=COSMIC;
 Keywords=COSMIC;Applet;Claude;ChatGPT;Codex;Quota;

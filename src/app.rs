@@ -16,7 +16,9 @@ use crate::i18n::{self, tr};
 use crate::model::{FetchError, ProviderKind, Severity, Usage, WindowKind};
 use crate::{cache, providers};
 
-pub const APP_ID: &str = "dev.aiquota.CosmicApplet";
+pub const APP_ID: &str = "KubWare.aiquota.CosmicApplet";
+/// App ID used up to 0.1.x; its settings are taken over once.
+const OLD_APP_ID: &str = "dev.aiquota.CosmicApplet";
 const MAX_BACKOFF: Duration = Duration::from_secs(30 * 60);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -341,6 +343,27 @@ impl AiQuota {
     }
 }
 
+/// Copy the settings of the old app ID, if there are no settings for the new one yet.
+fn migrate_old_config() {
+    let Some(base) = dirs::config_dir().map(|d| d.join("cosmic")) else { return };
+    let (old, new) = (base.join(OLD_APP_ID), base.join(APP_ID));
+    if !old.is_dir() || new.exists() {
+        return;
+    }
+    let Ok(versions) = std::fs::read_dir(&old) else { return };
+    for version in versions.flatten() {
+        let target = new.join(version.file_name());
+        let Ok(files) = std::fs::read_dir(version.path()) else { continue };
+        if std::fs::create_dir_all(&target).is_err() {
+            continue;
+        }
+        for file in files.flatten() {
+            let _ = std::fs::copy(file.path(), target.join(file.file_name()));
+        }
+    }
+    tracing::info!("took over settings from {OLD_APP_ID}");
+}
+
 impl cosmic::Application for AiQuota {
     type Executor = cosmic::SingleThreadExecutor;
     type Flags = ();
@@ -356,6 +379,7 @@ impl cosmic::Application for AiQuota {
     }
 
     fn init(core: Core, _flags: ()) -> (Self, Task<Message>) {
+        migrate_old_config();
         let config_handler = cosmic_config::Config::new(APP_ID, Config::VERSION).ok();
         let config = config_handler
             .as_ref()
