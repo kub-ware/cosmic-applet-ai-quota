@@ -62,19 +62,30 @@ deb:
         cargo install cargo-deb --locked -q; cp -r /src /build; rm -rf /build/target; cd /build; \
         cargo deb --output /out/'
 
-# Sign the packages in dist/: rpm signature, signed SHA256SUMS, exported public key.
-# Needs rpm-sign (sudo dnf install rpm-sign) and GPG_KEY=<key id>.
+# Sign current version in dist/ (rpm, SHA256SUMS.asc, public key); needs GPG_KEY and rpm-sign
 sign:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [ -z "{{gpg-key}}" ]; then echo "GPG_KEY=<Schlüssel-ID> setzen, z. B.: GPG_KEY=ABCD1234 just sign"; exit 1; fi
+    key="{{gpg-key}}"
+    if [ -z "$key" ]; then echo "GPG_KEY=<Schlüssel-ID> setzen, z. B.: GPG_KEY=ABCD1234 just sign"; exit 1; fi
+    version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
     cd dist
-    rpmsign --define "_gpg_name {{gpg-key}}" --addsign *.rpm
-    sha256sum *.rpm *.deb > SHA256SUMS
-    gpg --yes --local-user "{{gpg-key}}" --armor --detach-sign SHA256SUMS
-    gpg --armor --export "{{gpg-key}}" > KubWare-signing-key.asc
-    rpm --checksig *.rpm || true
-    echo "Signiert: $(ls)"
+    rpm_file="{{name}}-${version}-1.x86_64.rpm"
+    deb_file="{{name}}_${version}-1_amd64.deb"
+    for f in "$rpm_file" "$deb_file"; do
+        [ -f "$f" ] || { echo "Fehlt: dist/$f – erst 'just rpm' / 'just deb'"; exit 1; }
+    done
+    # Ask for the passphrase here in the terminal; the agent caches it, so the
+    # following gpg calls need no (graphical) pinentry. pinentry-gnome3 does
+    # not work on COSMIC because there is no GNOME prompter.
+    echo "Passphrase für Schlüssel $key:"
+    echo -n | gpg --pinentry-mode loopback --local-user "$key" --armor --sign > /dev/null
+    rpmsign --define "_gpg_name $key" --addsign "$rpm_file"
+    sha256sum "$rpm_file" "$deb_file" > SHA256SUMS
+    gpg --yes --local-user "$key" --armor --detach-sign SHA256SUMS
+    gpg --armor --export "$key" > KubWare-signing-key.asc
+    gpg --verify SHA256SUMS.asc SHA256SUMS
+    echo "Fertig: $rpm_file, $deb_file, SHA256SUMS(.asc), KubWare-signing-key.asc"
 
 # Build both packages and sign them
 dist: rpm deb sign
